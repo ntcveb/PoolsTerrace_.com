@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pools Terrace — Басейни з душею</title>
+  <meta name="description" content="Будівництво басейнів, сервіс, хімія та витратні матеріали. Відповідальна робота, висока якість, великий досвід. Заявки на email." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Nunito:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --text:#f0f9ff;
+      --muted:#cbd5e1;
+      --bg-dark:#0f172a;
+      --card-bg:rgba(255,255,255,0.08);
+      --grad-1:linear-gradient(135deg,#0ea5e9,#3b82f6);
+      --grad-2:linear-gradient(135deg,#1e3a8a,#2563eb);
+      --grad-3:linear-gradient(135deg,#0c4a6e,#0284c7);
+      --grad-4:linear-gradient(135deg,#1e40af,#3b82f6);
+      --grad-5:linear-gradient(135deg,#0f172a,#1e3a8a);
+      --grad-6:linear-gradient(135deg,#0c4a6e,#1e40af);
+      --grad-7:linear-gradient(135deg,#1e3a8a,#2563eb);
+      --accent-1:#22d3ee;
+      --accent-2:#3b82f6;
+      --radius:16px;
+      --shadow:0 12px 30px rgba(0,0,0,0.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:#0b1220;color:var(--text)}
+    a{color:#7dd3fc;text-decoration:none}
+    a:hover{text-decoration:underline}
+    /* Навігація */
+   header {
+  position: relative;
+  background: rgba(15,23,42,0.6);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+ .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#22d3ee,#3b82f6);box-shadow:var(--shadow)}
+    .brand h1{margin:0;font-family:Poppins,sans-serif;font-weight:700;letter-spacing:0.6px}
+    .nav-links{display:flex;gap:16px;flex-wrap:wrap}
+    .nav-links a{font-family:Poppins,sans-serif;font-weight:600;color:var(--text);opacity:0.95}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.12);
+      background:rgba(255,255,255,0.06);color:var(--text);font-family:Poppins,sans-serif;font-weight:600;cursor:pointer;
+      transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow);background:rgba(255,255,255,0.12)}
+    .btn.primary{background:linear-gradient(135deg,#22d3ee,#3b82f6);border:none;color:#0b1220}
+    .btn.primary:hover{filter:brightness(1.05)}
+    /* Заголовки та текст — м’які, округлі, трохи жирні */
+    h1,h2,h3,h4{
+      font-family:Poppins,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:1px;
+      text-shadow:0 2px 4px rgba(0,0,0,0.18);margin:0 0 12px;
+    }
+    p,li,div,span{font-family:Nunito,sans-serif;font-weight:600;line-height:1.6}
+    /* Секції з різними синіми градієнтами */
+    .section{padding:48px 0}
+    .hero{padding:60px 0;background:var(--grad-1)}
+    #about{background:var(--grad-2)}
+    #services{background:var(--grad-3)}
+    #advantages{background:var(--grad-4)}
+    #process{background:var(--grad-5)}
+    #materials{background:var(--grad-6)}
+    #automation{background:var(--grad-7)}
+    #maintenance{background:var(--grad-2)}
+    #chemistry{background:var(--grad-3)}
+    #cases{background:var(--grad-4)}
+    #gallery{background:var(--grad-5)}
+    #faq{background:var(--grad-6)}
+    #testimonials{background:var(--grad-7)}
+    #contacts{background:var(--grad-2)}
+    /* Сітки та картки */
+    .grid{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+    .grid-2{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+    .grid-4{display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}
+    @media(max-width:980px){.grid{grid-template-columns:1fr 1fr}.grid-4{grid-template-columns:1fr 1fr}.grid-2{grid-template-columns:1fr}}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}.grid-4{grid-template-columns:1fr}}
+    .card{
+      background:var(--card-bg);
+      border:3px solid; border-image:linear-gradient(45deg,#22d3ee,#3b82f6) 1;
+      border-radius:var(--radius); padding:18px; box-shadow:var(--shadow);
+      cursor:pointer; transition:transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,0.45)}
+    .card h4{margin:0 0 8px}
+    .card p{margin:0;color:#e2e8f0}
+    .card img{width:100%;height:220px;object-fit:cover;border-radius:12px;margin-bottom:10px;filter:saturate(1.1) contrast(1.05)}
+    /* Панелі розширеної інформації (вилазять зліва/справа) */
+    .detail-wrap{position:relative;min-height:80px;margin-top:16px}
+    .detail-box{
+      position:relative; padding:18px; max-width:720px;
+      background:rgba(255,255,255,0.10); color:var(--text);
+      border:3px solid; border-image:linear-gradient(45deg,#22d3ee,#3b82f6) 1;
+      border-radius:var(--radius); box-shadow:var(--shadow);
+      opacity:0; transform:translateX(0); transition:opacity .5s ease, transform .5s ease;
+    }
+    .detail-box.show-right{opacity:1; transform:translateX(40px)}
+    .detail-box.show-left{opacity:1; transform:translateX(-40px)}
+    /* Бар CTA */
+    .cta-bar{
+      display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center;
+      background:linear-gradient(135deg,rgba(34,211,238,0.18),rgba(59,130,246,0.18));
+      border:1px solid rgba(255,255,255,0.18); border-radius:var(--radius); padding:20px;
+    }
+    @media(max-width:980px){.cta-bar{grid-template-columns:1fr}}
+    /* Футер */
+    footer{padding:24px 0;background:rgba(15,23,42,0.7);border-top:1px solid rgba(255,255,255,0.08);color:#cbd5e1}
+  </style>
+</head>
+<body>
+  <!-- Навігація -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>Pools Terrace</h1>
+      </div>
+      <nav class="nav-links">
+        <a href="#about">Про нас</a>
+        <a href="#services">Послуги</a>
+        <a href="#advantages">Переваги</a>
+        <a href="#process">Процес</a>
+        <a href="#materials">Матеріали</a>
+        <a href="#automation">Автоматика</a>
+        <a href="#maintenance">Сервіс</a>
+        <a href="#chemistry">Хімія</a>
+        <a href="#cases">Кейси</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#faq">FAQ</a>
+        <a href="#testimonials">Відгуки</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <div class="cta">
+        <button class="btn" onclick="document.getElementById('leadForm').scrollIntoView()">Залишити заявку</button>
+        <a class="btn primary" href="https://www.instagram.com/pools.terrace?igsh=OHBubm11OXFzejZl" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container" style="display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center">
+      <div>
+        <h2>Басейн — більше ніж вода</h2>
+        <p style="color:var(--muted)">Ми створюємо простір для відпочинку, радості та гармонії. Від ідеї до сервісу—акуратно, відповідально, з любов’ю до деталей.</p>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <button class="btn primary" onclick="document.getElementById('leadForm').scrollIntoView()">Залишити заявку</button>
+          <button class="btn" onclick="scrollToId('gallery')">Подивитися роботи</button>
+        </div>
+      </div>
+      <div>
+        <img src="https://watermart.ua/images/detailed/159/kompozitnyy-basseyn-compass-pools-xl-java-114-11-40-x-4-01-x-1-10-1-69-m-05.jpg" alt="Сучасний басейн на терасі" style="width:100%;height:100%;object-fit:cover;border-radius:16px;box-shadow:var(--shadow)">
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРО НАС -->
+  <section id="about" class="section">
+    <div class="container">
+      <h3>Про нас</h3>
+      <div class="grid">
+        <div class="card" onclick="showDetail('about','right','Ми поруч на кожному етапі: від першої розмови до моменту, коли ви занурюєтесь у власний басейн. Прозорі строки, узгоджений бюджет, акуратність у роботі.')">
+          <h4>Від ідеї до реалізації</h4>
+          <p>Консультація, проєкт, будівництво, запуск.</p>
+        </div>
+        <div class="card" onclick="showDetail('about','left','Регулярний сервіс, діагностика, баланс хімії, постачання витратних матеріалів—щоб вода була чистою та безпечною щодня.')">
+          <h4>Сервіс та хімія</h4>
+          <p>Догляд за водою та обладнанням.</p>
+        </div>
+        <div class="card" onclick="showDetail('about','right','Ми відкрито пояснюємо рішення, показуємо процеси та гарантуємо результат. Ви завжди знаєте, що і коли відбувається.')">
+          <h4>Прозорість</h4>
+          <p>Чесна комунікація та звітність.</p>
+        </div>
+      </div>
+      <div id="detail-about" class="detail-wrap"><div class="detail-box"></div></div>
+    </div>
+  </section>
+
+  <!-- ПОСЛУГИ -->
+  <section id="services" class="section">
+    <div class="container">
+      <h3>Наші послуги</h3>
+      <div class="grid-4">
+        <div class="card" onclick="showDetail('services','left','Монолітні, композитні, переливні, скіммерні—підбираємо рішення під ділянку, стиль та бюджет. Враховуємо ґрунти, рівень води та рельєф.')">
+          <h4>Будівництво басейнів</h4>
+          <p>Під ключ, різні типи та формати.</p>
+        </div>
+        <div class="card" onclick="showDetail('services','right','Автоматика, підігрів, накриття, протитечія, освітлення—інтегруємо системи для комфорту та енергоефективності.')">
+          <h4>Інтеграція систем</h4>
+          <p>Комфорт та економія.</p>
+        </div>
+        <div class="card" onclick="showDetail('services','left','Плановий сервіс, діагностика, заміна витратних матеріалів, навчання користуванню—щоб басейн працював стабільно.')">
+          <h4>Обслуговування</h4>
+          <p>Регулярний догляд.</p>
+        </div>
+        <div class="card" onclick="showDetail('services','right','Постачаємо сертифіковану хімію та витратні матеріали, налаштовуємо баланс води, консультуємо щодо безпеки.')">
+          <h4>Хімія та витратні матеріали</h4>
+          <p>Чиста та безпечна вода.</p>
+        </div>
+      </div>
+      <div id="detail-services" class="detail-wrap"><div class="detail-box"></div></div>
+    </div>
+  </section>
+
+  <!-- ПЕРЕВАГИ -->
+  <section id="advantages" class="section">
+    <div class="container">
+      <h3>Переваги приватного басейну</h3>
+      <div class="grid">
+        <div class="card" onclick="showDetail('advantages','right','Плавання покращує тонус, сон та загальне самопочуття. Басейн—приватний простір для релаксу та сімейного дозвілля.')">
+          <h4>Здоров’я та відпочинок</h4>
+          <p>Місце сили та спокою.</p>
+        </div>
+        <div class="card" onclick="showDetail('advantages','left','Добре спроєктований басейн підвищує привабливість та ринкову вартість нерухомості—це інвестиція у комфорт і статус.')">
+          <h4>Цінність нерухомості</h4>
+          <p>Інвестиція у дім.</p>
+        </div>
+        <div class="card" onclick="showDetail('advantages','right','Форма, оздоблення, підсвітка, автоматика—ми створюємо басейн, що відображає ваш характер і стиль життя.')">
+          <h4>Індивідуальний стиль</h4>
+          <p>Дизайн під вас.</p>
+        </div>
+      </div>
+      <div id="detail-advantages" class="detail-wrap"><div class="detail-box"></div></div>
+    </div>
+  </section>
+
+  <!-- ПРОЦЕС -->
+  <section id="process" class="section">
+    <div class="container">
+      <h3>Як ми працюємо</h3>
+      <div class="grid-4">
+        <div class="card" onclick="showDetail('process','left','Обговорюємо ідеї, ділянку, бюджет та строки. Пояснюємо варіанти та даємо рекомендації.')">
+          <h4>1. Консультація</h4><p>Знайомство та аналіз.</p>
+        </div>
+        <div class="card" onclick="showDetail('process','right','Готуємо проєкт: конструкція, гідроізоляція, інженерія, автоматика, оздоблення.')">
+          <h4>2. Проєкт</h4><p>Технічна база.</p>
+        </div>
+        <div class="card" onclick="showDetail('process','left','Будуємо акуратно, дотримуємося технологій та стандартів безпеки. Контролюємо якість на кожному етапі.')">
+          <h4>3. Будівництво</h4><p>Точність та акуратність.</p>
+        </div>
+        <div class="card" onclick="showDetail('process','right','Запускаємо системи, налаштовуємо хімію, навчаємо користуванню. Плануємо сервіс.')">
+          <h4>4. Запуск та сервіс</h4><p>Готовність до сезону.</p>
+        </div>
+      </div>
+      <div id="detail-process" class="detail-wrap"><div class="detail-box"></div></div>
+    </div>
+  </section>
+
+  <!-- МАТЕРІАЛИ -->
+  <section id="materials" class="section">
+    <div class="container">
+      <h3>Матеріали та стандарти</h3>
+      <div class="grid">
+        <div class="card" onclick="showDetail('materials','right','Сертифіковані матеріали та комплектуючі, що витримують навантаження та час. Ми працюємо з перевіреними брендами.')">
+          <h4>Сертифікація</h4><p>Надійність та безпека.</p>
+        </div>
+        <div class="card" onclick="showDetail('materials','left','Гідроізоляція, армування, бетон, оздоблення—дотримуємося технологій та рекомендацій виробників.')">
+          <h4>Технології</h4><p>Довговічність.</p>
+        </div>
+        <div class="card" onclick="showDetail('materials','right','Енергоефективні насоси, теплообмінники, фільтри та автоматика—менше витрат, більше комфорту.')">
+          <h4>Енергоефективність</h4><p>Розумні рішення.</p>
+        </div>
+      </div>
+      <div id="detail-materials" class="detail-wrap"><div class="detail-box"></div></div>
+    </div>
+  </section>
+
+  <!-- АВТОМАТИКА -->
+  <section id="automation" class="section">
+    <div class="container">
+      <h3>Автоматика та комфорт</h3>
+      <div class="grid-4">
+        <div class="card" onclick="showDetail('automation','left','Автоматичний контроль фільтрації, рівня хімії та температури—стабільна якість води без зайвого клопоту.')">
+          <h4>Контроль систем</h4><p>Стабільність якості.</p>
+        </div>
+        <div class="card" onclick="showDetail('automation','right','Підігрів, накриття, протитечія, підсвітка—комфорт у будь-яку пору року.')">
+          <h4>Комфортні опції</h4><p>Цілорічне користування.</p>
+        </div>
+        <div class="card" onclick="showDetail('automation','left','Дистанційний моніторинг та керування—бачите параметри та керуєте басейном зі смартфона.')">
+          <h4>Віддалене керування</h4><p>Зручно та сучасно.</p>
+        </div>
+        <div class="card" onclick="showDetail('automation','right','Оптимізація споживання енергії—розумні алгоритми зменшують витрати.')">
+          <h4>Економія</h4><p>Менше витрат.</p>
+        </div>
+      </div>
+      <div id="detail-automation" class="detail-wrap"><div class="detail-box"></div></div>
+    </div>
+  </section>
+
+  <!-- СЕРВІС -->
+  <section id="maintenance" class="section">
+    <div class="container">
+      <h3>Сервіс та догляд</h3>
+      <div class="grid">
+        <div class="card" onclick="showDetail('maintenance','right','Планові огляди, чистка, заміна витратних матеріалів, діагностика—щоб басейн працював стабільно.')">
+          <h4>Плановий сервіс</h4><p>Регулярний догляд.</p>
+        </div>
+        <div class="card" onclick="showDetail('maintenance','left','Оперативно реагуємо на запити, пояснюємо рішення, надаємо рекомендації з догляду.')">
+          <h4>Підтримка</h4><p>Завжди на зв’язку.</p>
+        </div>
+        <div class="card" onclick="showDetail('maintenance','right','Навчаємо користуванню системами, пояснюємо правила безпеки та догляду за водою.')">
+          <h4>Навчання</h4><p>Простота та безпека.</p>
+        </div>
+      </div>
+      <div id="detail-maintenance" class="detail-wrap"><div class="detail-box"></div></div>
+    </div>
+  </section>
+
+  <!-- ХІМІЯ -->
+  <section id="chemistry" class="section">
+    <div class="container">
+      <h3>Хімія та безпека води</h3>
+      <div class="grid-4">
+        <div class="card" onclick="showDetail('chemistry','left','Підбираємо хімію під ваш басейн, контролюємо pH, хлор/безхлорні рішення, альгіциди—для чистої та безпечної води.')">
+          <h4>Баланс води</h4><p>Комфорт для шкіри.</p>
+        </div>
+        <div class="card" onclick="showDetail('chemistry','right','Пояснюємо правила зберігання та використання, щоб усе було безпечно для родини.')">
+          <h4>Безпека</h4><p>Чіткі інструкції.</p>
+        </div>
+        <div class="card" onclick="showDetail('chemistry','left','Постачаємо витратні матеріали: фільтри, реагенти, тест-смужки—вчасно та зручно.')">
+          <h4>Постачання</h4><p>Все необхідне.</p>
+        </div>
+        <div class="card" onclick="showDetail('chemistry','right','Консультуємо щодо екологічних рішень та сучасних систем знезараження.')">
+          <h4>Еко-рішення</h4><p>Сучасні підходи.</p>
+        </div>
+      </div>
+      <div id="detail-chemistry" class="detail-wrap"><div class="detail-box"></div></div>
+    </div>
+  </section>
+
+  <!-- КЕЙСИ -->
+  <section id="cases" class="section">
+    <div class="container">
+      <h3>Кейси та досвід</h3>
+      <div class="grid">
+        <div class="card" onclick="showDetail('cases','right','Приватний будинок: компактний переливний басейн з підігрівом та накриттям. Термін реалізації—узгоджений, результат—стабільний.')">
+          <h4>Переливний басейн</h4><p>Комфорт та стиль.</p>
+        </div>
+        <div class="card" onclick="showDetail('cases','left','Композитний басейн у складних ґрунтах: посилена гідроізоляція, енергоефективні насоси, дистанційний моніторинг.')">
+          <h4>Композитний басейн</h4><p>Надійність у деталях.</p>
+        </div>
+        <div class="card" onclick="showDetail('cases','right','Скіммерний басейн з протитечією та підсвіткою: ідеальний для спорту та вечірнього відпочинку.')">
+          <h4>Скіммерний басейн</h4><p>Спорт та релакс.</p>
+        </div>
+      </div>
+      <div id="detail-cases" class="detail-wrap"><div class="detail-box"></div></div>
+    </div>
+  </section>
+
+  <!-- ГАЛЕРЕЯ (фото) -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <h3>Галерея робіт</h3>
+      <p style="color:var(--muted)">Більше фото та історій—у нашому Instagram: <a href="https://stroy-bassein.com.ua/wp-content/themes/basseyn/img/stacionarnyj_bassejn.jpg" target="_blank" rel="noopener">@pools.terrace</a></p>
+      <div class="grid-4">
+        <div class="card"><img src="https://bestway-ukraine.com/content/uploads/images/stroitelstvo-bassejna-raznovidnosti-spa2-625x469.jpg" alt="Басейн на терасі"></div>
+        <div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz3zapx-15eMA3f9TiKRf-Bxe3pLtcnhmxyUvkTSNqsatF25wmHnHTxO5P&s=10 q=80&w=1200&auto=format&fit=crop" alt="Сучасний приватний басейн"></div>
+        <div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKqnNoFC0dR7fbJl3g-vy-uX5hcpJRDkvBWbfXsXhwv7M_eNkf03VX6--V&s=10
+q=80&w=1200&auto=format&fit=crop" alt="Басейн у дворі"></div>
+  </section>
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="container">
+      <h3>Питання та відповіді</h3>
+      <div class="grid-2">
+        <div class="card" onclick="showDetail('faq','left','Терміни залежать від типу басейну, ґрунтів та комплектації. Ми узгоджуємо план і дотримуємося строків.')">
+          <h4>Скільки триває будівництво?</h4><p>Узгоджені строки.</p>
+        </div>
+        <div class="card" onclick="showDetail('faq','right','Ми підбираємо рішення під ваш бюджет, пояснюємо варіанти та оптимізуємо витрати завдяки енергоефективним системам.')">
+          <h4>Який бюджет?</h4><p>Індивідуально.</p>
+        </div>
+        <div class="card" onclick="showDetail('faq','left','Так, ми надаємо гарантію на роботи та обладнання, а також плановий сервіс для стабільної роботи систем.')">
+          <h4>Чи є гарантія?</h4><p>Так, на роботи та обладнання.</p>
+        </div>
+        <div class="card" onclick="showDetail('faq','right','Так, ми інтегруємо автоматику, підігрів, накриття, протитечію, освітлення та дистанційне керування.')">
+          <h4>Чи можна додати автоматику?</h4><p>Так, комплексно.</p>
+        </div>
+      </div>
+      <div id="detail-faq" class="detail-wrap"><div class="detail-box"></div></div>
+    </div>
+  </section>
+
+  <!-- ВІДГУКИ -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <h3>Відгуки клієнтів</h3>
+      <div class="grid-2">
+        <div class="card" onclick="showDetail('testimonials','left','Все чітко за планом: пояснили, показали, зробили. Басейн працює стабільно, сервіс—на рівні.')">
+          <h4>Олена, приватний будинок</h4><p>“Чесно та професійно.”</p>
+        </div>
+        <div class="card" onclick="showDetail('testimonials','right','Дуже сподобалась увага до деталей та акуратність. Автоматика—супер, економить час і кошти.')">
+          <h4>Ігор, котедж</h4><p>“Комфорт і економія.”</p>
+        </div>
+      </div>
+      <div id="detail-testimonials" class="detail-wrap"><div class="detail-box"></div></div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТИ + ФОРМА -->
+  <section id="contacts" class="section">
+    <div class="container">
+      <h3>Контакти</h3>
+      <div class="cta-bar">
+        <div>
+          <h4>Зв’язатися з нами</h4>
+          <p style="color:var(--muted)">Напишіть нам—відповімо протягом робочого дня. Більше робіт та історій у <a href="https://www.instagram.com/pools.terrace?igsh=OHBubm11OXFzejZl" target="_blank" rel="noopener">@pools.terrace</a>.</p>
+          <div style="display:grid;gap:8px">
+            <div><strong>Email:</strong> <a href="mailto:Pools.terrace@gmail.com">Pools.terrace@gmail.com</a></div>
+            <div><strong>Instagram:</strong> <a href="https://www.instagram.com/pools.terrace?igsh=OHBubm11OXFzejZl" target="_blank" rel="noopener">@pools.terrace</a></div>
+          </div>
+        </div>
+        <form id="leadForm" class="card" style="background:transparent">
+          <h4 style="margin:0 0 8px">Заявка на консультацію</h4>
+          <p style="margin:0 0 12px;color:var(--muted)">Заповніть форму—ми зв’яжемося з вами.</p>
+          <div style="display:grid;gap:10px">
+            <input type="text" name="name" placeholder="Ваше ім’я" required
+                   style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.10);color:var(--text)">
+            <input type="email" name="email" placeholder="Ваш email (для відповіді)" required
+                   style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.10);color:var(--text)">
+            <textarea name="message" placeholder="Коротко опишіть запит" rows="3"
+                      style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.10);color:var(--text)"></textarea>
+            <button class="btn primary" type="submit">Надіслати</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div>© <span id="year"></span> Pools Terrace. Всі права захищено.</div>
+      <div style="display:flex;gap:12px">
+        <span style="color:#94a3b8">Email: Pools.terrace@gmail.com</span>
+        <a href="https://www.instagram.com/pools.terrace?igsh=OHBubm11OXFzejZl" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Поточний рік
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Прокрутка до секції
+    function scrollToId(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
+
+    // Хелпер показу розширеної інформації з чергуванням ліво/право
+    function showDetail(sectionKey, direction, text){
+      const wrap = document.getElementById('detail-' + sectionKey);
+      if(!wrap) return;
+      const box = wrap.querySelector('.detail-box');
+      if(!box) return;
+      box.className = 'detail-box'; // reset
+      box.textContent = text;
+      // невелика затримка для плавної анімації
+      setTimeout(()=>{ box.classList.add(direction === 'right' ? 'show-right' : 'show-left'); }, 30);
+    }
+
+    // Форма заявки — відправка на пошту
+    const leadForm = document.getElementById('leadForm');
+    leadForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(leadForm).entries());
+      const subject = encodeURIComponent('Заявка з сайту Pools Terrace');
+      const body = encodeURIComponent(`Ім’я: ${data.name}\nEmail: ${data.email}\nЗапит: ${data.message}`);
+      window.location.href = `mailto:Pools.terrace@gmail.com?subject=${subject}&body=${body}`;
+      leadForm.reset();
+    });
+  </script>
+</body>
+</html>
